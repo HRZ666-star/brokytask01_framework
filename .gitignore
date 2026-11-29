@@ -27,3 +27,15 @@ Thumbs.db
 *.log
 logs/
 data/raw/
+
+# python
+__pycache__/
+*.pyc
+
+# task03a 运行产物（仿真日志、临时参数文件、世界文件备份）
+data/tune.json
+task03a/data/webots_stdout.txt
+task03a/data/webots_stderr.txt
+task03a/worlds/*.bak
+task03a/worlds/*.r2025
+task03a/worlds/*.webotssaved
