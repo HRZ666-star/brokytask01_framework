@@ -1,4 +1,4 @@
-﻿"""生成开发报告 report.docx（任务 03：一阶倒立摆小车的建模与控制）。
+"""生成开发报告 report.docx（任务 03：一阶倒立摆小车的建模与控制）。
 
 用法：
     python make_report.py            # 输出到 ..\\docs\\report.docx
@@ -28,16 +28,38 @@ BODY_FONT = "微软雅黑"
 HEAD_FONT = "微软雅黑"
 
 
+THEME_ATTRS = ("w:asciiTheme", "w:hAnsiTheme", "w:eastAsiaTheme", "w:cstheme")
+
+
+def force_fonts(rfonts, name):
+    """把 rFonts 钉死到某一字体，并清掉 Word 主题字体属性（主题属性优先级更高）。"""
+    for attr in THEME_ATTRS:
+        if rfonts.get(qn(attr)) is not None:
+            del rfonts.attrib[qn(attr)]
+    for attr in ("w:ascii", "w:hAnsi", "w:eastAsia", "w:cs"):
+        rfonts.set(qn(attr), name)
+
+
 def set_cn_font(run, name):
     run.font.name = name
-    run._element.rPr.rFonts.set(qn("w:eastAsia"), name)
+    force_fonts(run._element.rPr.rFonts, name)
 
 
 def style_fonts(document):
+    # 文档默认字体：全部统一为 BODY_FONT，避免 Word 主题字体（Calibri / 等线）混进来
+    styles_el = document.styles.element
+    rpr_default = styles_el.find(qn("w:docDefaults")).find(qn("w:rPrDefault")).find(qn("w:rPr"))
+    rfonts = rpr_default.find(qn("w:rFonts"))
+    if rfonts is None:
+        rfonts = OxmlElement("w:rFonts")
+        rpr_default.insert(0, rfonts)
+    force_fonts(rfonts, BODY_FONT)
+
     normal = document.styles["Normal"]
     normal.font.name = BODY_FONT
     normal.font.size = Pt(10.5)
-    normal.element.rPr.rFonts.set(qn("w:eastAsia"), BODY_FONT)
+    normal.font.bold = False
+    force_fonts(normal.element.rPr.rFonts, BODY_FONT)
     normal.paragraph_format.line_spacing = 1.4
     normal.paragraph_format.space_after = Pt(6)
 
@@ -46,7 +68,7 @@ def style_fonts(document):
         st.font.name = HEAD_FONT
         st.font.size = Pt(size)
         st.font.color.rgb = RGBColor(0x1F, 0x3B, 0x57)
-        st.element.rPr.rFonts.set(qn("w:eastAsia"), HEAD_FONT)
+        force_fonts(st.element.rPr.rFonts, HEAD_FONT)
         st.paragraph_format.space_before = Pt(12)
         st.paragraph_format.space_after = Pt(6)
 
@@ -67,8 +89,14 @@ def para(document, text, bold=False, size=None, align=None, italic=False, color=
 
 
 def bullet(document, text):
-    p = document.add_paragraph(style="List Bullet")
-    run = p.add_run(text)
+    p = document.add_paragraph()
+    pf = p.paragraph_format
+    pf.left_indent = Cm(0.75)
+    pf.first_line_indent = Cm(-0.4)
+    pf.space_after = Pt(3)
+    run = p.add_run("•　" + text)
+    run.bold = False
+    run.font.size = Pt(10.5)
     set_cn_font(run, BODY_FONT)
     return p
 
@@ -77,12 +105,13 @@ def code_block(document, text):
     for line in text.strip("\n").split("\n"):
         p = document.add_paragraph()
         p.paragraph_format.space_after = Pt(0)
-        p.paragraph_format.line_spacing = 1.15
+        p.paragraph_format.line_spacing = 1.2
         p.paragraph_format.left_indent = Cm(0.6)
         run = p.add_run(line if line else " ")
-        run.font.name = "Consolas"
-        run.font.size = Pt(9)
-        run.font.color.rgb = RGBColor(0x33, 0x33, 0x33)
+        run.bold = False
+        run.font.size = Pt(9.5)
+        run.font.color.rgb = RGBColor(0x22, 0x22, 0x22)
+        set_cn_font(run, BODY_FONT)
 
 
 def table(document, header, rows, widths=None, font_size=9):
@@ -364,8 +393,8 @@ def build(document):
           ],
           widths=[2.6, 4.6, 2.4, 6.0])
     para(document,
-         "世界文件中的质量以密度给出：摆杆 Physics { density 1000 }（体积 2×10⁻⁴ m³ → 0.2 kg），"
-         "小车 Physics { density 125 }（体积 4×10⁻³ m³ → 0.5 kg）。"
+         "世界文件中的质量以密度给出：摆杆 Physics { density 1000 }（体积 2e-4 m³ → 0.2 kg），"
+         "小车 Physics { density 125 }（体积 4e-3 m³ → 0.5 kg）。"
          "改用密度而非质量，可避免 Webots 报 “Both 'density' and 'mass' specified” 警告。")
 
     document.add_heading("3.2　关节、传感器与执行器", level=2)
@@ -398,10 +427,10 @@ def build(document):
     table(document,
           ["实验", "隔离条件", "测量结果", "理论值", "结论"],
           [
-              ["推力标定", "摆杆锁死，施加 +1 N", "ẍ = 1.44 m/s²", "1/(M+m) = 1.43", "力控准确"],
-              ["自由摆", "小车锁死，θ₀ = 0.03 rad", "θ̈/θ = 29.4 s⁻²", "3g/(2l) = 29.4", "重力矩正确"],
-              ["耦合项", "摆杆自由，施加 +1 N", "ẍ ≈ 1.86 m/s²", "1.82", "小车—摆杆耦合正确"],
-              ["耦合项", "同上", "θ̈ ≈ 5.6 rad/s²", "5.45", "近似线性，误差 3%"],
+              ["推力标定", "摆杆锁死，施加 +1 N", "d²x/dt² = 1.44 m/s²", "1/(M+m) = 1.43", "力控准确"],
+              ["自由摆", "小车锁死，θ0 = 0.03 rad", "d²θ/dt²/θ = 29.4 s^-2", "3g/(2l) = 29.4", "重力矩正确"],
+              ["耦合项", "摆杆自由，施加 +1 N", "d²x/dt² ≈ 1.86 m/s²", "1.82", "小车—摆杆耦合正确"],
+              ["耦合项", "同上", "d²θ/dt² ≈ 5.6 rad/s²", "5.45", "近似线性，误差 3%"],
           ],
           widths=[2.4, 4.4, 4.0, 3.2, 3.0])
     para(document,
@@ -412,17 +441,14 @@ def build(document):
          "对小车—摆杆系统（小车质量 M、摆杆质量 m、摆长 l、转动惯量 I = m(4l²/3)/4），"
          "以 x、θ 为广义坐标，忽略摩擦，可写成：")
     code_block(document,
-               "(M + m)·ẍ + m·l·cosθ·θ̈ − m·l·sinθ·θ̇² = F\n"
-               "m·l·cosθ·ẍ + (I + m·l²)·θ̈ − m·g·l·sinθ = 0")
+               "(M + m)·d²x/dt² + m·l·cosθ·d²θ/dt² − m·l·sinθ·dθ/dt² = F\n"
+               "m·l·cosθ·d²x/dt² + (I + m·l²)·d²θ/dt² − m·g·l·sinθ = 0")
     para(document,
-         "在 θ = 0 附近线性化（sinθ ≈ θ, cosθ ≈ 1, θ̇² ≈ 0），并代入 M = 0.5、m = 0.2、l = 0.25、g = 9.81，"
-         "得到状态空间模型（状态取 [x, ẋ, θ, θ̇]ᵀ）：")
+         "在 θ = 0 附近线性化（sinθ ≈ θ, cosθ ≈ 1, dθ/dt² ≈ 0），并代入 M = 0.5、m = 0.2、l = 0.25、g = 9.81，"
+         "得到状态空间模型（状态取 [x, dx/dt, θ, dθ/dt]^T）：")
     code_block(document,
-               "A = [ 0      1       0        0     ]\n"
-               "    [ 0      0     2.6755     0     ]\n"
-               "    [ 0      0       0        1     ]\n"
-               "    [ 0      0    37.4564     0     ]\n\n"
-               "B = [ 0, 1.8182, 0, 5.4545 ]ᵀ")
+               "A = [[0, 1, 0, 0], [0, 0, 2.6755, 0], [0, 0, 0, 1], [0, 0, 37.4564, 0]]\n"
+               "B = [0, 1.8182, 0, 5.4545]^T")
     para(document,
          "特征多项式为 s²(s² − 37.4564)，开环极点为 0、0、±6.12 rad/s——两个积分极点（小车位置、速度）"
          "和一个右半平面极点（摆杆的倒立不稳定极点），可控性矩阵秩为 4，系统完全可控。")
@@ -441,8 +467,8 @@ def build(document):
 
     document.add_heading("5.1　结构：为什么是两层", level=2)
     code_block(document,
-               "θ_ref = KX·(x_ref − x) + KDX·ẋ\n"
-               "F     = KTH·(θ_ref − θ) − KDTH·θ̇        (限幅 ±10 N)")
+               "θ_ref = KX·(x_ref − x) + KDX·dx/dt\n"
+               "F     = KTH·(θ_ref − θ) − KDTH·dθ/dt        (限幅 ±10 N)")
     para(document,
          "倒立摆只有一个执行器（推小车），却要同时管两个量（小车位置与摆杆角度），这就是“欠驱动”。"
          "串级 PD 的分工是：内环只管“让摆杆追上我指定的倾角 θ_ref”，响应要快；"
@@ -494,7 +520,7 @@ def build(document):
            "因为 KTH 真正决定的是内环对外环指令 θ_ref 的服从程度：它越大，小车为了摆到 θ_ref 加减速越猛，"
            "杆反而被甩得更开。真正压倾角的是 KDTH（阻尼）。")
     bullet(document,
-           "KX 是“倾角 ↔ 到位速度”的单一权衡旋钮。0.15 / 0.18 / 0.20 三组曲线形状完全一样，只是整体缩放："
+           "KX 是“倾角 与 到位速度”的单一权衡旋钮。0.15 / 0.18 / 0.20 三组曲线形状完全一样，只是整体缩放："
            "KX 小 → 杆摆得少、到位慢；KX 大 → 反之。选 0.18 是在 2.60° 倾角与 3.55 s 到位之间取的中道。")
     bullet(document,
            "KDX 有硬上限。超过 0.20 之后，小车速度的阻尼会拖慢整个接近过程：0.25 时调节时间翻到 4.61 s，"
@@ -523,11 +549,11 @@ def build(document):
 
     document.add_heading("6.1　求解与数值", level=2)
     code_block(document,
-               "J = ∫ (xᵀQx + R·u²) dt ,   u = −K·x ,   K = R⁻¹BᵀP\n"
+               "J = ∫ (x^TQx + R·u²) dt ,   u = −K·x ,   K = R^-1 B^T P\n"
                "Q = diag(1, 0.1, 10, 1) ,   R = 0.01")
     para(document,
          "求解 Riccati 方程采用 Kleinman 迭代（Ackermann 法给出稳定初值，再用 Lyapunov 方程迭代），"
-         "结果与 scipy.linalg.solve_continuous_are 的差为 2×10⁻¹³。解得：")
+         "结果与 scipy.linalg.solve_continuous_are 的差为 2e-13。解得：")
     code_block(document,
                "K = [ −10.0000,  −11.8665,  71.0314,  15.1775 ]\n"
                "闭环极点 = −55.43,  −3.20,  −1.29 ± 1.16j")
@@ -638,7 +664,7 @@ def build(document):
           widths=[3.4, 2.2, 2.6, 1.8, 1.8, 1.8, 2.2])
     figure(document, "perturb_mass.png", "图 6　摆杆质量摄动：四条曲线几乎重合")
     para(document,
-         "原因：均质杆绕轴转动的角加速度与自身质量无关——θ̈ = (3/2l)(ẍ·cosθ − g·sinθ) 中质量与惯量被约掉，"
+         "原因：均质杆绕轴转动的角加速度与自身质量无关——d²θ/dt² = (3/2l)(d²x/dt²·cosθ − g·sinθ) 中质量与惯量被约掉，"
          "质量只能通过“反作用到小车”这条弱路径影响系统，故 ±50% 几乎无感。")
 
     document.add_heading("9.2　小车质量 0.25 / 0.5 / 1.0 kg", level=2)
@@ -694,7 +720,7 @@ def build(document):
                "& task03a\\scripts\\run_sim.ps1 -Tune '{\"algo\":\"lqr\"}' -Port 1451\n\n"
                "# 脉冲扰动（推小车 4 N × 0.1 s）\n"
                "& task03a\\scripts\\run_sim.ps1 -Tune '{\"kick_force\":4.0,\"kick_duration\":0.1,\"x_step\":0,\"t_end\":8}' -Port 1452")
-    para(document, "结果写在 task03a\\data\\sim.csv，列为 t, x, ẋ, θ, θ̇, x_ref, F, θ_ref。")
+    para(document, "结果写在 task03a\\data\\sim.csv，列为 t, x, dx/dt, θ, dθ/dt, x_ref, F, θ_ref。")
 
     document.add_heading("11.2　参数摄动变体", level=2)
     para(document, "复制 cart_pole.wbt 后只改一处物理参数，再用 -World 指到变体文件：")
@@ -774,9 +800,9 @@ def build(document):
               ["m", "摆杆质量", "0.20 kg"],
               ["l", "支点到摆杆质心距离", "0.25 m"],
               ["L", "摆杆全长", "0.50 m"],
-              ["I", "摆杆绕质心转动惯量", "mL²/12 = 4.17×10⁻³ kg·m²"],
-              ["x, ẋ, ẍ", "小车位置、速度、加速度", "m, m/s, m/s²"],
-              ["θ, θ̇, θ̈", "摆杆角度、角速度、角加速度", "rad（0 为竖直向上）"],
+              ["I", "摆杆绕质心转动惯量", "mL²/12 = 4.17e-3 kg·m²"],
+              ["x, dx/dt, d²x/dt²", "小车位置、速度、加速度", "m, m/s, m/s²"],
+              ["θ, dθ/dt, d²θ/dt²", "摆杆角度、角速度、角加速度", "rad（0 为竖直向上）"],
               ["F", "小车推力（控制量）", "N，限幅 ±10 N"],
               ["Ts", "离散化周期（控制周期）", "1 ms"],
           ],
@@ -837,6 +863,9 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+
 
 
 
