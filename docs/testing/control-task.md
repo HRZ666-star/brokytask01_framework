@@ -1,4 +1,7 @@
-# Control task 测试记录
+﻿# Control task 测试记录
+
+> 下文 `$REPO` 指本仓库根目录（例如 `C:\Work\brokytask01_framework`）。
+
 
 ## 1. 测试目的
 
@@ -24,10 +27,10 @@
 ## 4. 构建与烧录
 
 ```powershell
-cmake -S C:\Work\brokytask01_framework -B C:\Work\brokytask01_framework\build-control -G Ninja `
+cmake -S $REPO -B $REPO\build-control -G Ninja `
   "-DCMAKE_TOOLCHAIN_FILE:PATH=C:/Work/brokytask01_framework/cmake/toolchain-arm-none-eabi.cmake" `
   -DBOARD=f103 -DAPP=control_task
-cmake --build C:\Work\brokytask01_framework\build-control
+cmake --build $REPO\build-control
 ```
 
 J-Link Commander：
@@ -38,7 +41,7 @@ si SWD
 speed 1000
 connect
 erase
-loadfile C:\Work\brokytask01_framework\build-control\firmware.elf
+loadfile $REPO\build-control\firmware.elf
 r
 g
 qc
@@ -77,3 +80,4 @@ COM6，115200 8N1，复位后抓取：
 - `pitch` 是合成数据，MPU6050 尚未焊接到板子上；接入真实传感器后只需替换 `imu_source.cpp` 的数据源，队列和任务接口不变。
 - 控制律为 pitch 单环 PD，目标固定为 0°；尚未加入角速度环、死区/回差补偿和输出限幅后的抗饱和处理。
 - 周期测量分辨率 1 us；TIM2 低 16 位每 65.536 ms 回绕，任务按 16 位无符号差值处理。
+

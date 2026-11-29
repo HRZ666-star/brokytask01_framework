@@ -1,4 +1,7 @@
-# IMU task 1 kHz bring-up
+﻿# IMU task 1 kHz bring-up
+
+> 下文 `$REPO` 指本仓库根目录（例如 `C:\Work\brokytask01_framework`）。
+
 
 ## 目的
 
@@ -26,13 +29,13 @@
 ## 构建
 
 ```powershell
-cmake -S C:\Work\brokytask01_framework `
-      -B C:\Work\brokytask01_framework\build-imu-task `
+cmake -S $REPO `
+      -B $REPO\build-imu-task `
       -G Ninja `
-      -DCMAKE_TOOLCHAIN_FILE=C:\Work\brokytask01_framework\cmake\toolchain-arm-none-eabi.cmake `
+      -DCMAKE_TOOLCHAIN_FILE=$REPO\cmake\toolchain-arm-none-eabi.cmake `
       -DBOARD=f103 -DAPP=imu_task
 
-cmake --build C:\Work\brokytask01_framework\build-imu-task
+cmake --build $REPO\build-imu-task
 ```
 
 构建结果：
@@ -80,3 +83,4 @@ CH340：`TXD→PA10`、`RXD→PA9`、`GND→GND`、`VCC` 不接。F103 由 USB �
 - 第一个统计窗口包含启动瞬态，不计入稳态指标。
 - 当前数据为合成值，尚未接入 MPU6050；接入后需要重新测一遍任务执行时间和栈水位。
 - 尚未测 CPU 占用率；后续用空闲计数或 DWT 在正式五任务版本中补测。
+

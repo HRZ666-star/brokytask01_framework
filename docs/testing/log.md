@@ -1,4 +1,7 @@
-# 异步日志构建与硬件验证记录
+﻿# 异步日志构建与硬件验证记录
+
+> 下文 `$REPO` 指本仓库根目录（例如 `C:\Work\brokytask01_framework`）。
+
 
 ## 1. 测试对象
 
@@ -14,7 +17,7 @@
 | 工具链 | ARM GNU Toolchain 14.3.rel1 |
 | CMake | 4.5.0 |
 | 生成器 | Ninja |
-| 构建目录 | `C:\Work\brokytask01_framework\build-log` |
+| 构建目录 | `$REPO\build-log` |
 
 构建命令：
 
@@ -114,3 +117,4 @@ log test: boot, sysclk=72000000
 3. 日志任务优先级 1，低于测试任务；115200 下一条 96 字节日志约 8 ms。
 4. `LogRecord` 固定 96 字节正文、16 字节 tag，超长内容会被 `vsnprintf` 截断。
 5. 当前 `common/log` 不依赖 UART，`modules/logger` 通过 `IUart` 注入输出设备，换串口不需要改日志核心。
+

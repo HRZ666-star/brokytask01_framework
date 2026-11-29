@@ -1,4 +1,7 @@
-# FreeRTOS 烟测（Cortex-M3 / STM32F103C8T6）
+﻿# FreeRTOS 烟测（Cortex-M3 / STM32F103C8T6）
+
+> 下文 `$REPO` 指本仓库根目录（例如 `C:\Work\brokytask01_framework`）。
+
 
 这份烟测只验证一件事：**FreeRTOS 的移植层、配置、链接脚本和中断向量能一起正常工作**。
 它不碰 UART 驱动封装、不碰 CAN/I2C，也不改 `app/main.cpp` 的正常 LED+UART 示例。
@@ -55,7 +58,7 @@ si SWD
 speed 1000
 device STM32F103C8
 connect
-loadfile C:\Work\brokytask01_framework\build-smoke\firmware.elf
+loadfile $REPO\build-smoke\firmware.elf
 r
 g
 qc
@@ -133,4 +136,5 @@ freertos smoke: starting scheduler
 ```
 
 并且 `GPIOC->ODR` 的 bit 13 在 700 ms 内从 `0x2000` 变为 `0x0000`，确认 LED 在翻转。
+
 
