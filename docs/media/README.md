@@ -30,7 +30,7 @@
 | [`task02/pwm-pa6.mp4`](task02/pwm-pa6.mp4) | PA6 / TIM3_CH1 通道单独驱动（4.1 MB） | 第一路 PWM 可用 |
 | [`task02/pwm-pa7.mp4`](task02/pwm-pa7.mp4) | PA7 / TIM3_CH2 通道单独驱动（3.7 MB） | 第二路 PWM 可用 |
 
-> 任务 02 的代码（PA7 第二路 PWM）尚未入库，草稿在本机 `task02_pa7_backup/`；
+> 任务 02 的代码（PA7 第二路 PWM、双轴 bring-up）在 `task02` 分支上，尚未合并进 `main`；
 > 这里的照片与录屏是硬件与通道可用性的证据。
 > 缺件：HC-05 蓝牙模块、上位机；MPU 上电自校准未做。
 
