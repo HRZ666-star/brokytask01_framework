@@ -43,3 +43,9 @@ task03a/worlds/*.wbproj
 webots_stdout.txt
 webots_stderr.txt
 task03a/docs/*.docx
+
+# Webots 自动生成的缩略图 / 备份
+task03a/worlds/.*.jpg
+
+# ST 数据手册（.chm）体积大且编译用不到，需要时从 ST 官网下载
+*.chm
