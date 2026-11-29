@@ -1,4 +1,4 @@
-﻿# 任务 03 · 一阶倒立摆小车的建模与控制（Webots 仿真）
+# 任务 03 · 一阶倒立摆小车的建模与控制（Webots 仿真）
 
 在 Webots 中搭建小车—摆杆（一阶倒立摆）系统，完成参数标定、动力学建模、控制框图设计，
 并实现 **串级 PD** 与 **LQR** 两种控制算法做对比，给出阶跃、脉冲扰动、参数摄动三组响应曲线。
@@ -6,7 +6,8 @@
 ## 快速开始
 
 ```bash
-# 需要 Webots R2023b（本工程在 D:\WebotsR2023b 下开发）
+# 需要 Webots R2023b 及以上（脚本会自动在 C:\Program Files\Webots、各盘 Webots* 目录里找 webots.exe；
+# 找不到时设环境变量：$env:WEBOTS = 'D:\WebotsR2023b\msys64\mingw64\bin\webots.exe'）
 # 无头跑一次 0.3 m 阶跃，输出 data/sim.csv
 pwsh task03a/scripts/run_sim.ps1 -Port 1430
 

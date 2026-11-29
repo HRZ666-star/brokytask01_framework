@@ -1,7 +1,8 @@
 # 任务 03A · 一阶倒立摆小车：物理参数、标定与线性模型
 
 > 阶段 1（符号/单位标定）与阶段 2（参数与 A/B 矩阵）的完整记录。
-> 所有数据来自无头仿真实测：`D:\WebotsR2023b\msys64\mingw64\bin\webots.exe --batch --mode=fast --stdout --stderr`。
+> 所有数据来自无头仿真实测：`webots.exe --batch --mode=fast --stdout --stderr`
+> （Webots 路径由 `scripts/run_sim.ps1` 自动探测，或由环境变量 `WEBOTS` 指定）。
 >
 > 文件名：`task03a/docs/model.md`
 
