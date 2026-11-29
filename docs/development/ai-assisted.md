@@ -1,4 +1,4 @@
-# 开发方式与贡献说明
+﻿# 开发方式与贡献说明
 
 > 这份文档说明我在这个项目里怎么用 AI、哪些是我负责的，避免“代码到底是谁写的”说不清。
 >
@@ -52,7 +52,7 @@
 | CRC 错误可见 | 验收坏帧行为：只增加 `cerr`，不改变目标；要求错误进入遥测 | `modules/protocol/frame_parser.*`、`app/comm_task.cpp`、`docs/testing/system.md` |
 | P0 安全加固 | 拍板先改 P0：PWM 初始化保护、ISR 标志 `volatile`、通信超时进入停机 | `bsp/stm32/pwm/hal_pwm.*`、`app/safety_task.hpp`、`app/control_loop.cpp` |
 | 启动 HardFault 排查 | 配合 J-Link 读 PC/LR/寄存器，确认 SysTick 早启动和栈未对齐 | `board/f103/stm32f1xx_it.cpp`、`board/f103/linker.ld` |
-| 文档真实性 | 明确不能把 SG90 未通过写成“云台成功”，不能把 MPU6500 写成 MPU6050 | `README.md` 已知限制、`docs/testing/*.md` |
+| 文档真实性 | 明确不能把未验证的能力写成“成功”：早期 USB 供电下 SG90 不转，就只写 PWM 波形通过；改为外部 5V/2A 供电、舵机实测转动后才改成“完成”。MPU6500 也不写成 MPU6050 | `README.md` 已知限制、`docs/testing/*.md` |
 | 硬件验证 | 完成 F103/F407 接线、烧录、串口抓取和 J-Link 检查 | `docs/testing/uart.md`、`docs/testing/f407.md`、`docs/testing/mpu6050.md` |
 
 ## 6. 我能讲清什么
@@ -78,3 +78,4 @@
 ## 8. 一句话
 
 > **AI 是实现助手，我是 AI Driver：定架构、做审查、跑测试、对结果负责。**
+

@@ -1,4 +1,4 @@
-﻿# brokytask01_framework
+# brokytask01_framework
 
 基于 STM32 的嵌入式框架，按 **BSP / Module / Application** 分层，使用现代 C++（C++17）和 FreeRTOS，用于任务 01（Frameworks）。
 
@@ -17,7 +17,7 @@
 | UART | 完成 | 阻塞发送 + 中断接收；未提供 DMA |
 | CAN | 完成（Loopback） | 500 kbit/s，轮询 + 中断收；外部 TJA1050 总线未测 |
 | I2C + MPU | 完成 | MPU6500（WHO_AM_I=0x70），阻塞 + 异步读 |
-| PWM / Servo | PWM 完成，SG90 未通过 | PA6/TIM3_CH1 输出已用 J-Link 验证；实际舵机不转，见“已知限制” |
+| PWM / Servo | 完成 | PA6/TIM3_CH1、PA7/TIM3_CH2 两路 50 Hz PWM；两个 SG90 实测可转（任务 02 云台扫角验证） |
 | FreeRTOS 六任务 | 完成 | imu / control / comm / safety / telemetry / logger |
 | 命令帧 + CRC | 完成 | 合法帧改变目标，坏 CRC 计数且不改目标 |
 | F407 移植 | 完成（最小） | UART + TIM2，168 MHz，串口实测通过 |
@@ -52,7 +52,7 @@ F103 默认固件：
 
 ```bash
 cmake -S . -B build -G Ninja \
-  -DCMAKE_TOOLCHAIN_FILE=cmake/toolchain-arm-none-eabi.cmake \
+  -DCMAKE_TOOLCHAIN_FILE="$PWD/cmake/toolchain-arm-none-eabi.cmake" \
   -DBOARD=f103 -DAPP=main
 cmake --build build
 ```
@@ -61,7 +61,7 @@ cmake --build build
 
 ```bash
 cmake -S . -B build-system -G Ninja \
-  -DCMAKE_TOOLCHAIN_FILE=cmake/toolchain-arm-none-eabi.cmake \
+  -DCMAKE_TOOLCHAIN_FILE="$PWD/cmake/toolchain-arm-none-eabi.cmake" \
   -DBOARD=f103 -DAPP=system
 cmake --build build-system
 ```
@@ -70,10 +70,14 @@ F407 最小移植：
 
 ```bash
 cmake -S . -B build-f407 -G Ninja \
-  -DCMAKE_TOOLCHAIN_FILE=cmake/toolchain-arm-none-eabi.cmake \
+  -DCMAKE_TOOLCHAIN_FILE="$PWD/cmake/toolchain-arm-none-eabi.cmake" \
   -DBOARD=f407 -DAPP=f407_test
 cmake --build build-f407
 ```
+
+> `CMAKE_TOOLCHAIN_FILE` 必须给**绝对路径**：CMake 会把相对路径按 build 目录解析，写成
+> `cmake/toolchain-arm-none-eabi.cmake` 会报 `CMAKE_C_COMPILER not set`。
+> bash 用 `"$PWD/cmake/..."`，Windows PowerShell 用 `"$PWD\cmake\..."`，cmd 用 `%CD%\cmake\...`。
 
 `APP` 可选：
 
@@ -179,7 +183,7 @@ g_fatal_line
 
 ## 9. 已知限制
 
-- SG90 实际转动未通过：PA6 已有 50 Hz PWM（J-Link 读 TIM3 寄存器确认），但舵机无保持力/不转；代码只能写“PWM 输出验证通过”，不能写“舵机实验成功”。
+- 舵机：早期用电脑 USB 供电时 SG90 不转（带载掉压），改用外部 5V/2A 供电后两个舵机均可正常转动；PA7/TIM3_CH2 的第二路 PWM 目前在任务 02 的分支里，未合并回任务 01 主线。
 - CAN 只验证了内部 Loopback；TJA1050 外部总线需要第二节点和 120 Ω 终端电阻。
 - MPU 模块实际为 MPU6500（0x70），不是 MPU6050（0x68）；驱动已兼容 0x68/0x70/0x71。
 - UART 没有 DMA；当前是阻塞发送 + 中断接收，满足任务 01 的“至少两种方式”。
@@ -214,3 +218,6 @@ B 站公开链接：
 
 - [`docs/development/ai-conversation.md`](docs/development/ai-conversation.md)
 - 开发方式与贡献说明：[`docs/development/ai-assisted.md`](docs/development/ai-assisted.md)
+
+
+
