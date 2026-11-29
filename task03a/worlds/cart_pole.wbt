@@ -1,0 +1,125 @@
+#VRML_SIM R2023b utf8
+
+WorldInfo {
+  title "Cart-pole"
+  basicTimeStep 1
+  lineScale 0.02
+  coordinateSystem "NUE"
+}
+
+Viewpoint {
+  fieldOfView 0.7
+  orientation -0.4983056696873634 0.622429568857806 0.603550239308141 2.1921925401879334
+  position 1.3433905502278376 0.32394108688955614 6.82675904009245
+}
+
+DirectionalLight {
+  ambientIntensity 0.4
+  intensity 1.0
+  direction -0.4 -1 -0.6
+  castShadows TRUE
+}
+
+Solid {
+  name "floor"
+  translation 0 -0.05 0
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.28 0.28 0.28
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 4 0.1 4
+      }
+    }
+  ]
+}
+
+Robot {
+  name "cart_pole"
+  controller "cart_pole"
+  translation 0 0.05 0
+  children [
+    SliderJoint {
+      jointParameters JointParameters {
+        position 0
+        axis 1 0 0
+      }
+      device [
+        LinearMotor {
+          name "cart_motor"
+          maxForce 10
+          minPosition -1
+          maxPosition 1
+        }
+        PositionSensor {
+          name "cart_pos"
+        }
+      ]
+      endPoint Solid {
+        name "cart"
+        translation 0 0 0
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.15 0.45 0.85
+              roughness 0.7
+              metalness 0
+            }
+            geometry Box {
+              size 0.2 0.1 0.2
+            }
+          }
+          HingeJoint {
+            jointParameters HingeJointParameters {
+              position 0
+              axis 0 0 1
+              anchor 0 0.06 0
+              minStop -1.57
+              maxStop 1.57
+            }
+            device [
+              PositionSensor {
+                name "pole_angle"
+              }
+              RotationalMotor {
+                name "pole_motor"
+                maxTorque 2
+              }
+            ]
+            endPoint Solid {
+              name "pole"
+              translation 0 0.31 0
+              children [
+                Shape {
+                  appearance PBRAppearance {
+                    baseColor 0.9 0.25 0.2
+                    roughness 0.7
+                    metalness 0
+                  }
+                  geometry Box {
+                    size 0.02 0.5 0.02
+                  }
+                }
+              ]
+              boundingObject Box {
+                size 0.02 0.5 0.02
+              }
+              physics Physics {
+                density 1000
+              }
+            }
+          }
+        ]
+        boundingObject Box {
+          size 0.2 0.1 0.2
+        }
+        physics Physics {
+          density 125
+        }
+      }
+    }
+  ]
+}
