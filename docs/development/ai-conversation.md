@@ -3323,7 +3323,7 @@ uart.write(fw::ByteSpan{(uint8_t*)"hello", 5}, 100);
 
 图已经画好了：
 
-**[task01_分层架构.png](task01_分层架构.png)**
+**[task01_分层架构.png](../media/task01/architecture-layers.png)**
 
 ## 图里表达的分层
 
@@ -7575,9 +7575,9 @@ AppData 里面比较大的：
 
 先看这张图，它把“谁负责什么、谁只能调用谁”画清楚了：
 
-![Task 01 代码框架分层图](task01_代码框架分层图.png)
+![Task 01 代码框架分层图](../media/task01/architecture-framework.png)
 
-图也存成了 [task01_代码框架分层图.png](task01_代码框架分层图.png)。
+图也存成了 [task01_代码框架分层图.png](../media/task01/architecture-framework.png)。
 
 ---
 
@@ -7858,9 +7858,9 @@ app/uart_test.cpp
 
 标好了，直接看这张图：
 
-![Task 01 代码框架完成度](task01_代码框架完成度.png)
+![Task 01 代码框架完成度](../media/task01/framework-status.png)
 
-图也存成了 [task01_代码框架完成度.png](task01_代码框架完成度.png)。
+图也存成了 [task01_代码框架完成度.png](../media/task01/framework-status.png)。
 
 ## 图例
 
@@ -15507,7 +15507,7 @@ refactor(api): remove unimplemented dma mode and unused result helper
 | 文档 | 现状 | 要补什么 |
 |---|---|---|
 | `README.md` | 现在乱码/过时，还写着“框架代码待提交” | 重写：架构图、目录、构建/烧录、APP 列表、测试状态、仓库链接 |
-| `docs/architecture/layering.md` | 有文字，没有图 | 把 `task01_代码框架分层图.png` 放进仓库，或改成 Mermaid |
+| `docs/architecture/layering.md` | 有文字，没有图 | 把 `docs/media/task01/architecture-framework.png` 放进仓库，或改成 Mermaid |
 | `docs/architecture/tasks.md` | **没有** | 六任务表：优先级/周期/栈/IPC/为什么这样分 |
 | `docs/architecture/api-status.md` | **没有** | 每个 public 方法：已用/已测/计划用在哪；回应“接口膨胀” |
 | `docs/porting/f103-to-f407.md` | **没有**，只有 `f407.md` 测试记录 | 移植步骤：时钟、PLL、linker、CMake、UART/TIM、3V 参考坑、F407 无 OverDrive |
@@ -18108,7 +18108,7 @@ MG996R ×2：不够，要 6V/3A
 
 ### 助手
 
-![任务02 自稳云台硬件清单](gimbal_hardware_checklist.png)
+![任务02 自稳云台硬件清单](../media/task02/hardware-checklist.png)
 
 **先买核心三样**：二轴云台支架、HC-05 蓝牙、MG90S×2。SG90 现在的版本能用来演示，但塑料齿轮回差大，做自稳视频会抖。
 
@@ -23788,7 +23788,7 @@ ok，文档就这么补充一下你，还可以强调一下代码上的改动，
 6. [11_测试_system.md](C:/Users/HAO/Desktop/任务01_提交文档/11_测试_system.md)  
    六任务、合法帧、坏 CRC、通信超时停机的实测记录。
 
-7. [23_架构图_分层.png](C:/Users/HAO/Desktop/任务01_提交文档/23_架构图_分层.png)  
+7. `23_架构图_分层.png`（本机桌面文件，未入库）  
    分层架构图，可直接放文档/答辩 PPT。
 
 ## 接口和测试文档也都在压缩包里
@@ -27017,7 +27017,7 @@ f407 timer: 2000
 
 **成片：**
 
-[C:\Users\HAO\Documents\deepseek-harness\default-workspace\videos\task01_demo.mp4](C:\Users\HAO\Documents\deepseek-harness\default-workspace\videos\task01_demo.mp4)
+`videos/task01_demo.mp4`（本机母版，未入库；成片见 README §11 的 B 站链接）
 
 - 1920×1080，H.264，30 fps
 - 55.6 秒，约 47.9 MB

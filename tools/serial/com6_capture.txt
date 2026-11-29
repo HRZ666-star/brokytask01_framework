@@ -1,0 +1,131 @@
+﻿[221000] [INFO] test: heartbeat=442
+[221500] [INFO] test: heartbeat=443
+[222000] [INFO] test: heartbeat=444
+[222500] [INFO] test: heartbeat=445
+[222500] [WARN] test: warn at 445
+[223000] [INFO] test: heartbeat=446
+[223500] [INFO] test: heartbeat=447
+[224000] [INFO] test: heartbeat=448
+[224500] [INFO] test: heartbeat=449
+[225000] [INFO] test: heartbeat=450
+[225000] [WARN] test: warn at 450
+[225000] [ERROR] test: error at 450
+[225500] [INFO] test: heartbeat=451
+[226000] [INFO] test: heartbeat=452
+[226500] [INFO] test: heartbeat=453
+[227000] [INFO] test: heartbeat=454
+[227500] [INFO] test: heartbeat=455
+[227500] [WARN] test: warn at 455
+[228000] [INFO] test: heartbeat=456
+[228500] [INFO] test: heartbeat=457
+[229000] [INFO] test: heartbeat=458
+[229500] [INFO] test: heartbeat=459
+[230000] [INFO] test: heartbeat=460
+[230000] [WARN] test: warn at 460
+[230000] [ERROR] test: error at 460
+[230500] [INFO] test: heartbeat=461
+[231000] [INFO] test: heartbeat=462
+[231500] [INFO] test: heartbeat=463
+[232000] [INFO] test: heartbeat=464
+[232500] [INFO] test: heartbeat=465
+[232500] [WARN] test: warn at 465
+[233000] [INFO] test: heartbeat=466
+[233500] [INFO] test: heartbeat=467
+[234000] [INFO] test: heartbeat=468
+[234500] [INFO] test: heartbeat=469
+[235000] [INFO] test: heartbeat=470
+[235000] [WARN] test: warn at 470
+[235000] [ERROR] test: error at 470
+[235500] [INFO] test: heartbeat=471
+[236000] [INFO] test: heartbeat=472
+[236500] [INFO] test: heartbeat=473
+[237000] [INFO] test: heartbeat=474
+[237500] [INFO] test: heartbeat=475
+[237500] [WARN] test: warn at 475
+[238000] [INFO] test: heartbeat=476
+[238500] [INFO] test: heartbeat=477
+[239000] [INFO] test: heartbeat=478
+[239500] [INFO] test: heartbeat=479
+[240000] [INFO] test: heartbeat=480
+[240000] [WARN] test: warn at 480
+[240000] [ERROR] test: error at 480
+[240500] [INFO] test: heartbeat=481
+[241000] [INFO] test: heartbeat=482
+[241500] [INFO] test: heartbeat=483
+[242000] [INFO] test: heartbeat=484
+[242500] [INFO] test: heartbeat=485
+[242500] [WARN] test: warn at 485
+[243000] [INFO] test: heartbeat=486
+[243500] [INFO] test: heartbeat=487
+[244000] [INFO] test: heartbeat=488
+[244500] [INFO] test: heartbeat=489
+log test: boot, sysclk=72000000
+[0] [INFO] boot: logger test start
+[0] [INFO] test: heartbeat=0
+[0] [WARN] test: warn at 0
+[0] [ERROR] test: error at 0
+[0] [INFO] flood: message=0
+[0] [INFO] flood: message=1
+[0] [INFO] flood: message=2
+[0] [INFO] flood: message=3
+[0] [INFO] flood: message=4
+[0] [INFO] flood: message=5
+[0] [INFO] flood: message=6
+[0] [INFO] flood: message=7
+[0] [INFO] flood: message=8
+[0] [INFO] flood: message=9
+[0] [INFO] flood: message=10
+[1] [INFO] flood: message=11
+[500] [INFO] test: heartbeat=1
+[1000] [INFO] test: heartbeat=2
+[1500] [INFO] test: heartbeat=3
+[2000] [INFO] test: heartbeat=4
+[2011] [INFO] flood: dropped=188 write_errors=0
+[2500] [INFO] test: heartbeat=5
+[2500] [WARN] test: warn at 5
+[3000] [INFO] test: heartbeat=6
+[3500] [INFO] test: heartbeat=7
+[4000] [INFO] test: heartbeat=8
+[4500] [INFO] test: heartbeat=9
+[5000] [INFO] test: heartbeat=10
+[5000] [WARN] test: warn at 10
+[5000] [ERROR] test: error at 10
+[5500] [INFO] test: heartbeat=11
+[6000] [INFO] test: heartbeat=12
+[6500] [INFO] test: heartbeat=13
+[7000] [INFO] test: heartbeat=14
+[7500] [INFO] test: heartbeat=15
+[7500] [WARN] test: warn at 15
+[8000] [INFO] test: heartbeat=16
+[8500] [INFO] test: heartbeat=17
+[9000] [INFO] test: heartbeat=18
+[9500] [INFO] test: heartbeat=19
+[10000] [INFO] test: heartbeat=20
+[10000] [WARN] test: warn at 20
+[10000] [ERROR] test: error at 20
+[10500] [INFO] test: heartbeat=21
+[11000] [INFO] test: heartbeat=22
+[11500] [INFO] test: heartbeat=23
+[12000] [INFO] test: heartbeat=24
+[12500] [INFO] test: heartbeat=25
+[12500] [WARN] test: warn at 25
+[13000] [INFO] test: heartbeat=26
+[13500] [INFO] test: heartbeat=27
+[14000] [INFO] test: heartbeat=28
+[14500] [INFO] test: heartbeat=29
+[15000] [INFO] test: heartbeat=30
+[15000] [WARN] test: warn at 30
+[15000] [ERROR] test: error at 30
+[15500] [INFO] test: heartbeat=31
+[16000] [INFO] test: heartbeat=32
+[16500] [INFO] test: heartbeat=33
+[17000] [INFO] test: heartbeat=34
+[17500] [INFO] test: heartbeat=35
+[17500] [WARN] test: warn at 35
+[18000] [INFO] test: heartbeat=36
+[18500] [INFO] test: heartbeat=37
+[19000] [INFO] test: heartbeat=38
+[19500] [INFO] test: heartbeat=39
+[20000] [INFO] test: heartbeat=40
+[20000] [WARN] test: warn at 40
+[20000] [ERROR] test: error at 40

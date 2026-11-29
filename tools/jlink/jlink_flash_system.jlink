@@ -1,0 +1,9 @@
+device STM32F103C8
+si SWD
+speed 1000
+connect
+erase
+loadfile C:\Work\brokytask01_framework\build-system\firmware.elf
+r
+g
+q

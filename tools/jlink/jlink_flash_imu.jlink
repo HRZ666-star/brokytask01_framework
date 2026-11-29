@@ -1,0 +1,8 @@
+si SWD
+speed 1000
+device STM32F103C8
+connect
+loadfile C:\Work\brokytask01_framework\build-imu\firmware.elf
+r
+g
+q

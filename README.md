@@ -181,9 +181,15 @@ g_fatal_line
 - [建模与调参记录](task03a/docs/model.md)
 - [开发报告（PDF）](task03a/docs/report.pdf)
 
+### 过程材料
+
+- [实施计划](docs/plans/task01-handbook.md)（任务 01 从零实操手册）、[任务 02 计划](docs/plans/task02-plan.md)
+- [接线与架构图](docs/media/README.md)：实拍照片、架构图、任务 02 云台照片与录屏
+- [烧录与抓包脚本](tools/jlink/README.md)：J-Link 烧录/探针脚本、命令帧发送脚本
+
 ## 9. 已知限制
 
-- 舵机：早期用电脑 USB 供电时 SG90 不转（带载掉压），改用外部 5V/2A 供电后两个舵机均可正常转动；PA7/TIM3_CH2 的第二路 PWM 目前在任务 02 的分支里，未合并回任务 01 主线。
+- 舵机：早期用电脑 USB 供电时 SG90 不转（带载掉压），改用外部 5V/2A 供电后两个舵机均可正常转动；PA7/TIM3_CH2 的第二路 PWM 改动尚未入库（草稿在本地 `task02_pa7_backup`），云台硬件与录屏见 `docs/media/task02/`。
 - CAN 只验证了内部 Loopback；TJA1050 外部总线需要第二节点和 120 Ω 终端电阻。
 - MPU 模块实际为 MPU6500（0x70），不是 MPU6050（0x68）；驱动已兼容 0x68/0x70/0x71。
 - UART 没有 DMA；当前是阻塞发送 + 中断接收，满足任务 01 的“至少两种方式”。

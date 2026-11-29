@@ -1,0 +1,10 @@
+device STM32F103C8
+si SWD
+speed 1000
+connect
+halt
+mem32 0x20000168 20
+mem32 0x20000090 8
+mem32 0x20000008 8
+mem32 0x20000320 1
+q
