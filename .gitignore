@@ -39,3 +39,6 @@ task03a/data/webots_stderr.txt
 task03a/worlds/*.bak
 task03a/worlds/*.r2025
 task03a/worlds/*.webotssaved
+task03a/worlds/*.wbproj
+webots_stdout.txt
+webots_stderr.txt
