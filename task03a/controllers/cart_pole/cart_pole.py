@@ -16,6 +16,7 @@
 import json
 import math
 import os
+import sys
 
 from controller import Robot
 
@@ -80,11 +81,48 @@ def build_lqr_gain():
         return [-10.0, -11.8665, 71.0314, 15.1775]
 
 
+def parse_cli_args(argv):
+    """解析 Webots 的 controllerArgs，形如 --algo pd --kick-force 4 --kick-duration 0.1。
+
+    命令行参数优先级高于 data/tune.json，tune.json 又高于文件里的默认值。
+    """
+    keymap = {
+        "algo": "algo", "kx": "kx", "kdx": "kdx", "kth": "kth", "kdth": "kdth",
+        "kix": "kix", "x-step": "x_step", "t-step": "t_step", "t-kick": "t_kick",
+        "kick-torque": "kick_torque", "kick-force": "kick_force",
+        "kick-duration": "kick_duration", "t-end": "t_end", "f-max": "f_max",
+    }
+    floats = {"kx", "kdx", "kth", "kdth", "kix", "x_step", "t_step", "t_kick",
+              "kick_torque", "kick_force", "kick_duration", "t_end", "f_max"}
+    out = {}
+    i = 0
+    while i < len(argv):
+        tok = argv[i]
+        if not tok.startswith("--"):
+            i += 1
+            continue
+        raw = tok[2:]
+        if "=" in raw:
+            raw, val = raw.split("=", 1)
+            i += 1
+        else:
+            val = argv[i + 1] if i + 1 < len(argv) else ""
+            i += 2
+        key = keymap.get(raw.lower())
+        if key is None:
+            continue
+        out[key] = val if key == "algo" else float(val)
+    if out:
+        print(f"[args] controllerArgs overrides: {out}", flush=True)
+    return out
+
+
 def main():
     global ALGO, KX, KDX, KTH, KDTH, KIX, X_STEP, T_STEP, T_KICK
     global KICK_TORQUE, KICK_FORCE, KICK_DURATION, T_END, F_MAX, Q_WEIGHTS, R_WEIGHT
 
     tune = load_tune(TUNE_FILE)
+    tune.update(parse_cli_args(sys.argv[1:]))
     ALGO = tune.get("algo", ALGO)
     KX = tune.get("kx", KX)
     KDX = tune.get("kdx", KDX)

@@ -19,22 +19,28 @@ pwsh task03a/scripts/run_sim.ps1 -Tune '{"algo":"lqr"}' -Port 1432
 
 也可以直接用 Webots GUI 打开 `task03a/worlds/cart_pole.wbt` 后点播放。
 
-## 演示与录屏（三段）
+## 演示与录屏（三个独立世界，各开一次即可）
 
-同一个世界文件，差别只在控制器启动时读取的 `task03a/data/tune.json`。用 `scripts/demo.ps1` 切换：
+三个场景做成了三个世界文件，**打开哪个就录哪段**，不需要改代码或配置：
 
-```bash
-pwsh task03a/scripts/demo.ps1 -Mode step   # ① 阶跃响应（PD，无扰动）
-pwsh task03a/scripts/demo.ps1 -Mode kick   # ② 受扰恢复（PD + t=3 s 推力脉冲 4 N × 0.1 s）
-pwsh task03a/scripts/demo.ps1 -Mode lqr    # ③ LQR 阶跃
-pwsh task03a/scripts/demo.ps1 -Mode off    # 恢复默认（删除 tune.json）
-```
+| 世界文件 | 场景 | 预期画面 |
+|---|---|---|
+| `worlds/cart_pole_step.wbt` | ① 阶跃响应（PD，无扰动） | 车先退后进，停在 0.30 m，最大倾角 2.6° |
+| `worlds/cart_pole_kick.wbt` | ② 受扰恢复（PD + t=3 s 推 4 N × 0.1 s） | 3 s 时整车抖一下、杆摆到 3.5°，1 秒多自行回正 |
+| `worlds/cart_pole_lqr.wbt` | ③ LQR 阶跃 | 杆更直（2.15°），到位稍慢，有轻微超调 |
 
-切换后在 Webots 里按 **Ctrl+Shift+R**（Reload World）让控制器重读参数，再点播放。
-录制：**File → Make Movie…**，MP4 / 1280×720 / 30 fps，仿真速度 1.0×，录到 t ≈ 6 s 即可。
+差别靠 world 里 `Robot { controllerArgs [...] }` 传给控制器（`cart_pole.py` 的 `parse_cli_args`），
+命令行参数优先级高于 `data/tune.json`，所以即使 `data/tune.json` 残留也不影响。
 
+录制：**File → Make Movie…**，MP4 / 1280×720 / 30 fps，仿真速度 1.0×，录到 t ≈ 6 s 后暂停即自动保存。
+
+> 若想用命令行复现同样效果：
+> `pwsh task03a/scripts/run_sim.ps1 -World task03a/worlds/cart_pole_kick.wbt -Port 1451`
+>
 > 注意：Webots 里 **Ctrl+S 是“保存文本文件”**，保存世界要用 **Ctrl+Shift+S**；
 > 录屏时请不要保存世界，否则会把仿真运行状态（关节角度、速度）写回 world 文件。
+
+`scripts/demo.ps1` 是旧的“同一世界 + 切 tune.json”方式，仍然可用（`-Mode step|kick|lqr|off`）。
 
 ## 目录
 
