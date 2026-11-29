@@ -202,18 +202,10 @@ def setup_page(document):
 
 
 def cover(document):
-    """封面：课程信息 / 题目 / 提交信息。"""
-    for _ in range(3):
+    """封面：题目 + 姓名/学号。"""
+    for _ in range(5):
         document.add_paragraph()
 
-    p = document.add_paragraph()
-    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    run = p.add_run("【课程 / 项目名称】")
-    run.font.size = Pt(13)
-    run.font.color.rgb = RGBColor(0x88, 0x88, 0x88)
-    set_cn_font(run, HEAD_FONT)
-
-    document.add_paragraph()
     p = document.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     run = p.add_run("一阶倒立摆小车的建模与控制")
@@ -229,25 +221,22 @@ def cover(document):
     run.font.color.rgb = RGBColor(0x55, 0x55, 0x55)
     set_cn_font(run, HEAD_FONT)
 
-    for _ in range(5):
+    for _ in range(6):
         document.add_paragraph()
 
     info = [
-        ("姓　　名", "【姓名】"),
-        ("学　　号", "【学号】"),
-        ("班　　级", "【班级】"),
-        ("指导教师", "【教师】"),
-        ("提交日期", "2026 年 11 月 29 日"),
+        ("姓　　名", "郝锐哲"),
+        ("学　　号", "2026111224"),
     ]
     for k, v in info:
         p = document.add_paragraph()
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        p.paragraph_format.space_after = Pt(10)
+        p.paragraph_format.space_after = Pt(12)
         r0 = p.add_run(k + "：")
-        r0.font.size = Pt(12)
+        r0.font.size = Pt(13)
         set_cn_font(r0, HEAD_FONT)
-        r1 = p.add_run("　" + v + "　")
-        r1.font.size = Pt(12)
+        r1 = p.add_run(v)
+        r1.font.size = Pt(13)
         set_cn_font(r1, BODY_FONT)
         r1.underline = True
 
@@ -292,12 +281,13 @@ def build(document):
             ep = document.add_paragraph()
             pf = ep.paragraph_format
             pf.tab_stops.add_tab_stop(Cm(15.8), WD_TAB_ALIGNMENT.RIGHT, WD_TAB_LEADER.DOTS)
-            pf.space_after = Pt(5)
-            r1 = ep.add_run(title)
-            r1.font.size = Pt(10.5)
+            pf.space_after = Pt(0)
+            indent = "　　" if title[:2].strip() and any(ch.isdigit() for ch in title[:3]) and "." in title[:4] else ""
+            r1 = ep.add_run(indent + title)
+            r1.font.size = Pt(10)
             set_cn_font(r1, BODY_FONT)
             r2 = ep.add_run("\t" + str(page))
-            r2.font.size = Pt(10.5)
+            r2.font.size = Pt(10)
             set_cn_font(r2, BODY_FONT)
     else:
         toc_para = document.add_paragraph()
@@ -327,8 +317,8 @@ def build(document):
               ["World 文件", "worlds/cart_pole.wbt", "完成"],
               ["控制代码", "controllers/cart_pole/{cart_pole,model}.py", "完成"],
               ["开发文档", "本报告 + docs/model.md", "完成"],
-              ["录屏", "Webots File → Make Movie", "待录制"],
-              ["Git 提交记录", "分阶段提交", "收尾中"],
+              ["录屏", "§8 视频；docs/video/*.mp4", "完成"],
+              ["Git 提交记录", "分阶段提交（10 次）", "完成"],
           ],
           widths=[4.6, 9.0, 2.2])
 
@@ -771,7 +761,7 @@ def build(document):
               ["task03a/scripts/", "工具脚本", "run_sim / plot / impulse / blockdiagram / animate / make_report"],
               ["task03a/data/", "实验数据", "全部仿真 CSV（阶跃、脉冲、参数摄动）"],
               ["task03a/docs/model.md", "建模与调参全记录", "开发过程中的原始记录，供报告溯源"],
-              ["task03a/docs/report.docx", "本报告", "—"],
+              ["task03a/docs/report.pdf", "本报告（PDF）", "—"],
               ["task03a/docs/figs/", "插图", "框图与全部曲线图"],
           ],
           widths=[6.4, 4.0, 6.6], font_size=8.5)
@@ -796,10 +786,29 @@ def build(document):
          "该约定由第 3.4 节的四组标定实验实测确认。")
 
 
+def collect_headings(document, mark=False):
+    """收集 Heading 1/2 段落；mark=True 时在段尾插入 1pt 白色标记，供 PDF 回读页码。"""
+    heads = []
+    for p in document.paragraphs:
+        name = p.style.name
+        if name not in ("Heading 1", "Heading 2"):
+            continue
+        level = int(name[-1])
+        heads.append([p.text, level])
+        if mark:
+            run = p.add_run(f"Zz{len(heads) - 1}zZ")
+            run.font.size = Pt(1)
+            run.font.color.rgb = RGBColor(0xFF, 0xFF, 0xFF)
+            run.font.name = "Arial"
+    return heads
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("-o", "--out", default=os.path.join(DOCS, "report.docx"))
     ap.add_argument("--toc-json", default=None, help="静态目录 JSON：[[标题, 页码], ...]")
+    ap.add_argument("--mark", action="store_true", help="插入页码测量标记")
+    ap.add_argument("--dump-headings", default=None, help="把标题列表写到 JSON")
     args = ap.parse_args()
     global STATIC_TOC
     if args.toc_json:
@@ -818,12 +827,19 @@ def main():
     style_fonts(document)
     setup_page(document)
     build(document)
+    heads = collect_headings(document, mark=args.mark)
+    if args.dump_headings:
+        with open(args.dump_headings, "w", encoding="utf-8") as f:
+            json.dump(heads, f, ensure_ascii=False, indent=1)
     document.save(args.out)
-    print(f"[docx] {args.out}")
+    print(f"[docx] {args.out}  headings={len(heads)}")
 
 
 if __name__ == "__main__":
     main()
+
+
+
 
 
 
