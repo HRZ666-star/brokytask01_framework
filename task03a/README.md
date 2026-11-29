@@ -34,6 +34,14 @@ pwsh task03a/scripts/run_sim.ps1 -Tune '{"algo":"lqr"}' -Port 1432
 
 录制：**File → Make Movie…**，MP4 / 1280×720 / 30 fps，仿真速度 1.0×，录到 t ≈ 6 s 后暂停即自动保存。
 
+### 录屏文件
+
+| 视频 | 内容 | 时长 | 大小 |
+|---|---|---|---|
+| [`docs/video/step.mp4`](docs/video/step.mp4) | ① 阶跃响应（PD） | 11 s | 2.8 MB |
+| [`docs/video/kick.mp4`](docs/video/kick.mp4) | ② 受扰恢复（3 s 时推 4 N × 0.1 s） | 23 s | 4.6 MB |
+| [`docs/video/lqr.mp4`](docs/video/lqr.mp4) | ③ LQR 阶跃 | 20 s | 5.4 MB |
+
 > 若想用命令行复现同样效果：
 > `pwsh task03a/scripts/run_sim.ps1 -World task03a/worlds/cart_pole_kick.wbt -Port 1451`
 >
