@@ -37,6 +37,7 @@ common/       Error/Result、日志记录、时间
 docs/         架构、接口、移植、测试、BOM
 third_party/  FreeRTOS、STM32F1/F4 HAL 与 CMSIS
 tools/        分层检查、git 辅助脚本
+task03a/      任务 03：Webots 倒立摆仿真、控制算法与开发报告（见 task03a/README.md）
 ```
 
 ## 3. 构建
@@ -169,6 +170,12 @@ g_fatal_line
 - [BOM](docs/hardware/bom.md)
 - [开发方式与贡献说明](docs/development/ai-assisted.md)
 - [实现笔记：几个有技巧的改动](docs/development/implementation-notes.md)
+
+### 任务 03（Webots 倒立摆）
+
+- [任务 03 说明与复现步骤](task03a/README.md)
+- [建模与调参记录](task03a/docs/model.md)
+- [开发报告（Word）](task03a/docs/report.docx) / [PDF](task03a/docs/report.pdf)
 
 ## 9. 已知限制
 
