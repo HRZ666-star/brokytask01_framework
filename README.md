@@ -1,4 +1,4 @@
-# brokytask01_framework
+﻿# brokytask01_framework
 
 基于 STM32 的嵌入式框架，按 **BSP / Module / Application** 分层，使用现代 C++（C++17）和 FreeRTOS，用于任务 01（Frameworks）。
 
@@ -175,7 +175,7 @@ g_fatal_line
 
 - [任务 03 说明与复现步骤](task03a/README.md)
 - [建模与调参记录](task03a/docs/model.md)
-- [开发报告（Word）](task03a/docs/report.docx) / [PDF](task03a/docs/report.pdf)
+- [开发报告（PDF）](task03a/docs/report.pdf)
 
 ## 9. 已知限制
 

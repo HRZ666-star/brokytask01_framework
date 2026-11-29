@@ -42,3 +42,4 @@ task03a/worlds/*.webotssaved
 task03a/worlds/*.wbproj
 webots_stdout.txt
 webots_stderr.txt
+task03a/docs/*.docx

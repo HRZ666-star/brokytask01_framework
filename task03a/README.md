@@ -1,4 +1,4 @@
-# 任务 03 · 一阶倒立摆小车的建模与控制（Webots 仿真）
+﻿# 任务 03 · 一阶倒立摆小车的建模与控制（Webots 仿真）
 
 在 Webots 中搭建小车—摆杆（一阶倒立摆）系统，完成参数标定、动力学建模、控制框图设计，
 并实现 **串级 PD** 与 **LQR** 两种控制算法做对比，给出阶跃、脉冲扰动、参数摄动三组响应曲线。
@@ -62,10 +62,10 @@ pwsh task03a/scripts/run_sim.ps1 -Tune '{"algo":"lqr"}' -Port 1432
 | `scripts/impulse.py` | 脉冲扰动指标与三联图 |
 | `scripts/blockdiagram.py` | 控制框图（matplotlib 绘制） |
 | `scripts/animate.py` | 从 CSV 渲染 GIF 动画（不依赖 Webots 渲染） |
-| `scripts/make_report.py` | 生成本报告 `docs/report.docx` |
+| `scripts/make_report.py` | 生成开发报告（`docs/report.docx` → 导出 `docs/report.pdf`） |
 | `data/` | 全部实验 CSV |
 | `docs/model.md` | 建模与调参全记录（开发过程原始记录） |
-| `docs/report.docx` / `report.pdf` | 开发报告 |
+| `docs/report.pdf` | 开发报告（PDF；Word 源文件不入库，可用 `scripts/make_report.py` 重新生成） |
 
 ## 系统参数
 
@@ -130,5 +130,5 @@ F     = KTH·(θ_ref − θ) − KDTH·θ̇
 
 ## 文档
 
-- 开发报告：`docs/report.docx`（Word，含封面、摘要、目录、12 章正文、参考文献、附录），PDF 同目录
+- 开发报告：[`docs/report.pdf`](docs/report.pdf)（含封面、摘要、目录、12 章正文、参考文献、附录；Word 源文件可用 `python scripts/make_report.py` 重新生成）
 - 建模与调参记录：`docs/model.md`
